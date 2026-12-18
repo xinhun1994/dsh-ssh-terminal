@@ -1,0 +1,8 @@
+{
+  "name": "Linux SSH 终端",
+  "description": "把 Linux SSH 主机接进 DSH：侧栏面板里开交互式 PTY 终端、浏览并预览/编辑远端文件、上传下载，AI 也能通过 ssh_* 工具执行命令、读写文件。",
+  "meta": {
+    "title": "Linux SSH 终端",
+    "description": "把 Linux SSH 主机接进 DSH：侧栏面板里开交互式 PTY 终端、浏览并预览/编辑远端文件、上传下载，AI 也能通过 ssh_* 工具执行命令、读写文件。"
+  }
+}

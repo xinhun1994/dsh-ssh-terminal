@@ -1,0 +1,8 @@
+{
+  "name": "Linux SSH terminal",
+  "description": "Bring Linux SSH hosts into DSH: open an interactive PTY terminal in the sidebar panel, browse, preview and edit remote files, upload and download, and let the AI run commands and read or write files through the ssh_* tools.",
+  "meta": {
+    "title": "Linux SSH terminal",
+    "description": "Bring Linux SSH hosts into DSH: open an interactive PTY terminal in the sidebar panel, browse, preview and edit remote files, upload and download, and let the AI run commands and read or write files through the ssh_* tools."
+  }
+}

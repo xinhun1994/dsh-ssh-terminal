@@ -1,0 +1,29 @@
+# @AI-Begin wQ2fH 20261104 DSH
+# dsh-ssh-terminal bundle patch: 挂 Host 半（ssh_* 工具 + /api/dsh-ssh-terminal 路由）
+# 与 Client 半（侧栏「SSH 终端」入口 + 终端/文件/主机面板）。
+#
+# Config keys（全部可选）:
+#   hostsFile        主机清单 JSON 路径（默认 <DSH_HOME>/dsh-ssh-terminal/hosts.json）
+#   maxSessions      同时打开的 PTY 会话上限（默认 8，1–32）
+#   bufferBytes      每个会话保留的输出字节数（默认 262144，16KB–4MB）
+#   execTimeoutMs    ssh_exec 默认超时（默认 60000，1000–600000）
+#   idleMs           空闲 SSH 连接回收时间（默认 120000，0 = 不回收）
+#   maxPreviewBytes  文件预览单次读取上限（默认 262144，4KB–4MB）
+# @AI-Begin Hn6r2 20261217 Claude Code
+#   trustedAddresses 面板路由额外放行的来源地址白名单（默认 []，仅本机回环）；
+#                    支持精确 IPv4/IPv6 与 IPv4 CIDR（如 '100.73.254.60'、'100.64.0.0/10'）；
+#                    Host 主机名非回环时仅当来源命中白名单才放行，cross-site 仍一律拒绝
+# @AI-End Hn6r2 20261217 Claude Code
+- insert:
+    - id: ssh-terminal
+      name: 'dsh-ssh-terminal'
+      config:
+        maxSessions: 8
+        bufferBytes: 262144
+        execTimeoutMs: 60000
+        idleMs: 120000
+        maxPreviewBytes: 262144
+        # @AI-Begin Hn6r2 20261217 Claude Code
+        trustedAddresses: []
+        # @AI-End Hn6r2 20261217 Claude Code
+# @AI-End wQ2fH 20261104 DSH

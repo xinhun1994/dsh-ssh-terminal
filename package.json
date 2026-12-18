@@ -1,0 +1,51 @@
+{
+  "name": "dsh-ssh-terminal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Linux SSH 终端插件：在 DSH 侧栏里连 Linux 主机开 PTY 终端、浏览/预览/编辑远端文件、上传下载，并把这些能力做成 ssh_* 工具供 AI 调用。",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "main": "index.js",
+  "scripts": {
+    "test": "node test/session.test.mjs && node test/sftp.test.mjs && node test/host.test.mjs && node test/dsh-contract.test.mjs && node test/panel/check-keys.mjs",
+    "preview": "node test/panel/serve.mjs --port 47910"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "CONTRACT.md",
+    "locale/*.json",
+    "icon.svg",
+    "lib",
+    "vendor",
+    "test"
+  ],
+  "dependencies": {
+    "ssh2": "1.17.0"
+  },
+  "devDependencies": {
+    "@xterm/addon-fit": "0.10.0",
+    "@xterm/xterm": "5.5.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}
