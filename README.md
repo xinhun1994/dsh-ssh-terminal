@@ -170,3 +170,11 @@ dsh-ssh-terminal/
 - 会话输出只保留最近 `bufferBytes`（默认 256KB）；游标过旧时会返回 `dropped: true`。
 - 真机建连偶尔抖动（实测有一次 10.5s，其余 0.5s），超时兜底会返回中文错误而不是挂住。
 <!-- @AI-End rD4mZ 20261104 DSH -->
+
+## 11. 插件版本区
+
+面板页脚显示本插件（`dsh-ssh-terminal`）的本地版本、GitHub Release 最新版本与更新状态：
+
+- 打开面板时请求 `GET /api/dsh-plugin-groups/versions/list`，按 `name === 'dsh-ssh-terminal'` 取本插件条目。
+- 有新版本时显示「升级」按钮，确认后调用 `POST /api/dsh-plugin-groups/versions/upgrade`（请求体 `{ "name": "dsh-ssh-terminal" }`）；升级期间按钮禁用并显示「升级中…」，结束后展示结果与返回的 `message`。
+- 版本检测、下载与安装均由 `dsh-plugin-groups` 插件提供的版本中心路由统一实现，本插件只负责展示与触发；未安装 `dsh-plugin-groups` 或路由不可用（404 / 请求异常）时，版本区降级显示「版本中心未启用」，不影响面板其它功能。

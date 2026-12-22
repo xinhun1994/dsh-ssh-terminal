@@ -1,6 +1,19 @@
 {
   "name": "Linux SSH terminal",
   "description": "Bring Linux SSH hosts into DSH: open an interactive PTY terminal in the sidebar panel, browse, preview and edit remote files, upload and download, and let the AI run commands and read or write files through the ssh_* tools.",
+  "version.title": "Plugin version",
+  "version.local": "Local version",
+  "version.latest": "Latest version",
+  "version.upToDate": "Up to date",
+  "version.hasUpdate": "Update available",
+  "version.noRelease": "No release yet",
+  "version.upgrade": "Upgrade",
+  "version.upgrading": "Upgrading…",
+  "version.done": "Upgrade complete",
+  "version.failed": "Upgrade failed",
+  "version.checkFailed": "Check failed",
+  "version.centerMissing": "Version center is not enabled",
+  "version.confirm": "Upgrade dsh-ssh-terminal to the latest version?",
   "meta": {
     "title": "Linux SSH terminal",
     "description": "Bring Linux SSH hosts into DSH: open an interactive PTY terminal in the sidebar panel, browse, preview and edit remote files, upload and download, and let the AI run commands and read or write files through the ssh_* tools."
